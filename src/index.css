@@ -1,0 +1,233 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* Warm bakery palette */
+  --color-espresso: #3d2817;   /* deep roasted brown — nav, headings, footer */
+  --color-crust: #8b4225;      /* toasted crust brown-red — primary CTA */
+  --color-gold: #c8862a;       /* warm caramel gold — accents, links */
+  --color-cream: #fbf3e7;      /* base page background */
+  --color-wheat: #ead9bd;      /* card / section backgrounds */
+  --color-butter: #f2c14e;     /* small highlights, badges */
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Work Sans", "Helvetica Neue", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Interactive oven game (HomePage) */
+
+/* Brick-textured exterior: two layered repeating-gradients = courses + mortar */
+.oven-exterior {
+  background-color: var(--color-crust);
+  background-image:
+    repeating-linear-gradient(180deg, rgba(0,0,0,0.16) 0 3px, transparent 3px 34px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.14) 0 3px, transparent 3px 58px),
+    linear-gradient(180deg, #a4552f 0%, #7a3a20 55%, #5c2c19 100%);
+  box-shadow: inset 0 0 0 8px rgba(61, 40, 23, 0.9), inset 0 -30px 50px rgba(0,0,0,0.35);
+}
+
+.oven-chimney {
+  background: linear-gradient(180deg, #6b4028 0%, #4a2c1a 100%);
+  box-shadow: inset 0 -6px 8px rgba(0,0,0,0.35);
+}
+.oven-chimney::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 60%;
+  height: 6px;
+  transform: translateX(-50%);
+  background: #1a0d06;
+  border-radius: 9999px;
+}
+
+.oven-hearth {
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.12) 0 2px, transparent 2px 46px),
+    linear-gradient(180deg, #b98a4f 0%, #8a5f34 100%);
+  box-shadow: inset 0 6px 10px rgba(0,0,0,0.25), 0 -2px 0 rgba(0,0,0,0.15);
+}
+
+/* Decorative peel leaning in the back */
+.oven-peel-blade {
+  width: 34px;
+  height: 20px;
+  border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(180deg, #d9b77e, #a9773f);
+  transform: rotate(-18deg);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+.oven-peel-handle {
+  width: 6px;
+  height: 58px;
+  margin: -6px 0 0 26px;
+  background: linear-gradient(90deg, #8a5f34, #6b4527);
+  transform: rotate(-18deg);
+  border-radius: 4px;
+}
+
+.oven-smoke {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  z-index: 8;
+  width: 13px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #ece4d8;
+  filter: blur(2px);
+  opacity: 0;
+  animation: oven-rise 4s ease-in infinite;
+}
+.oven-smoke-1 { margin-left: -6px; animation-delay: 0s; }
+.oven-smoke-2 { margin-left: 4px; animation-delay: 1.4s; }
+.oven-smoke-3 { margin-left: -2px; animation-delay: 2.8s; }
+
+@keyframes oven-rise {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  12%  { opacity: 0.9; }
+  50%  { transform: translate(10px, -45px) scale(1.4); }
+  80%  { opacity: 0.35; }
+  100% { opacity: 0; transform: translate(-14px, -95px) scale(2.1); }
+}
+
+.oven-hint {
+  animation: oven-hint-bounce 1.6s ease-in-out infinite;
+}
+@keyframes oven-hint-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+.oven-loaf-idle {
+  animation: oven-dough-bob 2.4s ease-in-out infinite;
+}
+@keyframes oven-dough-bob {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(0, -4px) rotate(-2deg); }
+}
+
+.oven-loaf-pop {
+  animation: oven-loaf-pop-anim 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes oven-loaf-pop-anim {
+  0% { transform: translate(var(--x, 0px), var(--y, 0px)) scale(1); }
+  40% { transform: translate(var(--x, 0px), calc(var(--y, 0px) - 14px)) scale(1.08); }
+  100% { transform: translate(var(--x, 0px), var(--y, 0px)) scale(1); }
+}
+
+/* Ember bed at the base of the oven mouth */
+.oven-ember {
+  position: absolute;
+  bottom: 6px;
+  height: 10px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffd27a 0%, #c8862a 55%, transparent 75%);
+  filter: blur(2px);
+  animation: oven-ember-glow 1.3s ease-in-out infinite;
+}
+.oven-ember-1 { left: 22%; width: 26px; animation-delay: 0s; }
+.oven-ember-2 { left: 46%; width: 34px; animation-delay: 0.4s; }
+.oven-ember-3 { left: 68%; width: 22px; animation-delay: 0.8s; }
+@keyframes oven-ember-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+
+/* Flame path flicker (SVG <path> elements) */
+.oven-flame-path {
+  transform-origin: 50% 100%;
+}
+.oven-flame-1 { animation: oven-flame-flicker-a 0.8s ease-in-out infinite; }
+.oven-flame-2 { animation: oven-flame-flicker-b 0.6s ease-in-out infinite 0.1s; }
+.oven-flame-3 { animation: oven-flame-flicker-b 0.7s ease-in-out infinite 0.3s; }
+@keyframes oven-flame-flicker-a {
+  0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); }
+  30% { transform: scaleY(1.15) scaleX(0.9) translateY(-2px); }
+  65% { transform: scaleY(0.9) scaleX(1.08) translateY(1px); }
+}
+@keyframes oven-flame-flicker-b {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  40% { transform: scaleY(1.2) scaleX(0.85); }
+  70% { transform: scaleY(0.88) scaleX(1.1); }
+}
+
+.oven-puff {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--color-cream);
+  opacity: 0.9;
+  animation: oven-puff-burst 0.9s ease-out forwards;
+}
+.oven-puff-1 { animation-delay: 0s; --dx: -34px; --dy: -26px; }
+.oven-puff-2 { animation-delay: 0.05s; --dx: 30px; --dy: -30px; }
+.oven-puff-3 { animation-delay: 0.1s; --dx: -14px; --dy: -42px; }
+.oven-puff-4 { animation-delay: 0.15s; --dx: 18px; --dy: -20px; }
+@keyframes oven-puff-burst {
+  0% { opacity: 0.9; transform: translate(0, 0) scale(0.6); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.6); }
+}
+
+.oven-pull-btn {
+  animation: oven-btn-pulse 1.4s ease-in-out infinite;
+}
+@keyframes oven-btn-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 134, 42, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(200, 134, 42, 0); }
+}
+
+.oven-result {
+  animation: oven-result-in 0.4s ease-out;
+}
+@keyframes oven-result-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oven-smoke,
+  .oven-hint,
+  .oven-loaf-idle,
+  .oven-loaf-pop,
+  .oven-ember,
+  .oven-flame-1,
+  .oven-flame-2,
+  .oven-flame-3,
+  .oven-puff,
+  .oven-pull-btn,
+  .oven-result {
+    animation: none !important;
+  }
+}
